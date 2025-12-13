@@ -1,7 +1,10 @@
-    <?php
+<?php
 
-class HomeController {
-    public function index() {
-        require_once 'views/home/index.php';
+class HomeController
+{
+    public function index()
+    {
+        // Nạp view trang chủ
+        require_once __DIR__ . '/../views/home/index.php';
     }
 }

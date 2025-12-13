@@ -1,24 +1,22 @@
 <?php
 class Database {
     private $host = "localhost";
-    private $db_name = "onlinecourse";
-    private $username = "root";
-    private $password = "";
+    private $db = "onlinecourse";
+    private $user = "root";
+    private $pass = "";
     public $conn;
 
-    public function getConnection() {
-        $this->conn = null;
+    public function connect() {
         try {
             $this->conn = new PDO(
-                "mysql:host=" . $this->host . ";dbname=" . $this->db_name,
-                $this->username,
-                $this->password
+                "mysql:host={$this->host};dbname={$this->db};charset=utf8mb4",
+                $this->user,
+                $this->pass
             );
-            $this->conn->exec("set names utf8");
-        } catch (PDOException $exception) {
-            echo "Connection error: " . $exception->getMessage();
+            $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            return $this->conn;
+        } catch (PDOException $e) {
+            die("DB Error: " . $e->getMessage());
         }
-
-        return $this->conn;
     }
 }
