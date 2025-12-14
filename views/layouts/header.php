@@ -1,3 +1,13 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Quản Lý Khóa Học</title>
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
+</head>
+<body>
+
 <nav style="padding:10px;border-bottom:1px solid #ccc;">
   <a href="<?= BASE_URL ?>/home/index">Home</a> |
   <a href="<?= BASE_URL ?>/course/index">Courses</a>
@@ -15,7 +25,7 @@
 </nav>
 
 <?php if (!empty($_SESSION['flash_error'])): ?>
-    <div style="color: red; font-weight: bold; margin: 10px 0;">
+    <div class="error">
         ❌ <?= htmlspecialchars($_SESSION['flash_error']) ?>
     </div>
     <?php unset($_SESSION['flash_error']); ?>
