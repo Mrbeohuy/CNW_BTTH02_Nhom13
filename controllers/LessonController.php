@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../core/Controller.php';
 require_once __DIR__ . '/../models/Lesson.php';
 require_once __DIR__ . '/../models/Progress.php';
+require_once __DIR__ . '/../models/Material.php';
 
 class LessonController extends Controller {
 
@@ -20,16 +21,27 @@ class LessonController extends Controller {
             die("Không tìm thấy bài học");
         }
 
+        // Kiểm tra học viên đã đăng ký khóa học chứa bài học này
+        require_once __DIR__ . '/../models/Enrollment.php';
+        $enrollmentModel = new Enrollment();
+        if (!$enrollmentModel->isEnrolled((int)$lesson['course_id'], (int)Auth::user()['id'])) {
+            die("Bạn chưa đăng ký khóa học này");
+        }
+
         $progressModel = new Progress();
         $isCompleted = $progressModel->isCompleted(
             (int)Auth::user()['id'],
             (int)$lesson['id']
         );
 
+        $materialModel = new Material();
+        $materials = $materialModel->getByLessonId((int)$id);
+
         // ⚠️ GỌI HÀM view() CỦA CONTROLLER CHA
         parent::view('lessons/view', [
             'lesson' => $lesson,
-            'isCompleted' => $isCompleted
+            'isCompleted' => $isCompleted,
+            'materials' => $materials
         ]);
     }
 

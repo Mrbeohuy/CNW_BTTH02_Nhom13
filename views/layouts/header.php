@@ -13,7 +13,6 @@
     <a href="<?= BASE_URL ?>/auth/logout">Logout</a>
   <?php endif; ?>
 </nav>
-</nav>
 
 <?php if (!empty($_SESSION['flash_error'])): ?>
     <div style="color: red; font-weight: bold; margin: 10px 0;">

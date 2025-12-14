@@ -1,7 +1,7 @@
 <?php
 class Database {
     private $host = "localhost";
-    private $db = "onlinecourse";
+    private $db = "th2";
     private $user = "root";
     private $pass = "";
     public $conn;

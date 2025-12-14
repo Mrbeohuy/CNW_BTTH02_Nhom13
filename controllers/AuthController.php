@@ -16,10 +16,15 @@ class AuthController extends Controller {
         $email = trim($_POST['email'] ?? '');
         $password = $_POST['password'] ?? '';
 
+        if (empty($email) || empty($password)) {
+            $this->view('auth/login', ['error' => 'Vui lòng nhập email và mật khẩu.']);
+            return;
+        }
+
         $userModel = new User();
         $u = $userModel->findByEmail($email);
 
-        if (!$u || !password_verify($password, $u['password'])) {
+        if (!$u || empty($u['PASSWORD']) || !password_verify($password, $u['PASSWORD'])) {
             $this->view('auth/login', ['error' => 'Sai email hoặc mật khẩu.']);
             return;
         }

@@ -12,6 +12,23 @@
 
 <hr>
 
+<h3>Tài liệu</h3>
+<?php if (empty($materials)): ?>
+    <p>Chưa có tài liệu nào.</p>
+<?php else: ?>
+    <ul>
+        <?php foreach ($materials as $m): ?>
+            <li>
+                <a href="<?= BASE_URL ?>/assets/uploads/materials/<?= htmlspecialchars($m['file_path']) ?>" target="_blank">
+                    <?= htmlspecialchars($m['filename']) ?> (<?= htmlspecialchars($m['file_type']) ?>)
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+<?php endif; ?>
+
+<hr>
+
 <?php if (!empty($isCompleted)): ?>
     <p style="color:green;"><b>✔ Bạn đã hoàn thành bài học này.</b></p>
 <?php else: ?>
