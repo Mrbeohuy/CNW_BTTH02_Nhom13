@@ -1,4 +1,7 @@
 RewriteEngine On
+# Sửa dòng này khớp với tên thư mục
+RewriteBase /CNW_BTTH02_Nhom13/
+
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
